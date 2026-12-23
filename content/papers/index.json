@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample-p6-maths-sa2-mangrove",
+    "school": "Mangrove Primary",
+    "exam": "SA2",
+    "year": 2025,
+    "level": 6,
+    "subject": "maths",
+    "minutes": 60,
+    "totalMarks": 40,
+    "available": true,
+    "sample": true
+  },
+  {
+    "id": "sample-p5-science-sa1-kingfisher",
+    "school": "Kingfisher Primary",
+    "exam": "SA1",
+    "year": 2025,
+    "level": 5,
+    "subject": "science",
+    "minutes": 40,
+    "totalMarks": 20,
+    "available": true,
+    "sample": true
+  }
+]

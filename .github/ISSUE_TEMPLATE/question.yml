@@ -1,0 +1,16 @@
+name: A question or answer is wrong
+description: Wrong answer key, unclear wording, or not in the PSLE syllabus
+labels: [content]
+body:
+  - type: input
+    id: topic
+    attributes: { label: Subject, level and topic, placeholder: "Maths, P6, Ratio" }
+    validations: { required: true }
+  - type: textarea
+    id: question
+    attributes: { label: The question and the answer shown, description: "Only questions written by OtterBrain. Please don't paste from school papers or assessment books." }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What it should be, and why }
+    validations: { required: true }

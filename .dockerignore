@@ -1,0 +1,9 @@
+.git
+.next
+.kaki
+node_modules
+papers
+.env*
+content/papers/*
+!content/papers/index.json
+!content/papers/sample-*

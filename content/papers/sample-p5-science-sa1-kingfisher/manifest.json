@@ -1,0 +1,194 @@
+{
+  "id": "sample-p5-science-sa1-kingfisher",
+  "school": "Kingfisher Primary",
+  "exam": "SA1",
+  "year": 2025,
+  "level": 5,
+  "subject": "science",
+  "minutes": 40,
+  "totalMarks": 20,
+  "available": true,
+  "sample": true,
+  "pages": [
+    {
+      "src": "pages/001.webp",
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "src": "pages/002.webp",
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "src": "pages/003.webp",
+      "width": 1240,
+      "height": 1754
+    },
+    {
+      "src": "pages/004.webp",
+      "width": 1240,
+      "height": 1754
+    }
+  ],
+  "sections": [
+    {
+      "title": "Booklet A: Multiple choice",
+      "from": "1",
+      "to": "6"
+    },
+    {
+      "title": "Booklet B: Open-ended",
+      "from": "7a",
+      "to": "9"
+    }
+  ],
+  "questions": [
+    {
+      "n": "1",
+      "page": 0,
+      "box": [
+        0.0758,
+        0.3046,
+        0.8484,
+        0.1417
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "2",
+      "working": "The nucleus controls the activities of the cell."
+    },
+    {
+      "n": "2",
+      "page": 0,
+      "box": [
+        0.0758,
+        0.428,
+        0.8484,
+        0.1417
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "3",
+      "working": "The skeleton supports the body, protects internal organs (e.g. the skull protects the brain) and allows movement with the muscles."
+    },
+    {
+      "n": "3",
+      "page": 0,
+      "box": [
+        0.0758,
+        0.5515,
+        0.8484,
+        0.1417
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "3",
+      "working": "Pure water boils at 100 °C."
+    },
+    {
+      "n": "4",
+      "page": 0,
+      "box": [
+        0.0758,
+        0.675,
+        0.8484,
+        0.1417
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "3",
+      "working": "A butterfly goes egg → larva → pupa → adult. The nymph stage belongs to a 3-stage life cycle, like the cockroach."
+    },
+    {
+      "n": "5",
+      "page": 1,
+      "box": [
+        0.0758,
+        0.0422,
+        0.8484,
+        0.1417
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "2",
+      "working": "Copper is a metal and conducts electricity well. Wood, plastic and rubber are insulators."
+    },
+    {
+      "n": "6",
+      "page": 1,
+      "box": [
+        0.0758,
+        0.1657,
+        0.8484,
+        0.164
+      ],
+      "kind": "mcq",
+      "marks": 2,
+      "options": 4,
+      "answer": "3",
+      "working": "Digestion is completed in the small intestine, where digested food is absorbed into the blood."
+    },
+    {
+      "n": "7a",
+      "page": 2,
+      "box": [
+        0.0758,
+        0.0864,
+        0.8484,
+        0.2357
+      ],
+      "kind": "open",
+      "marks": 2,
+      "answer": "The towel in the sun",
+      "working": "The towel in the sun dried faster. It is at a higher temperature, so the water in it gains heat faster and evaporates faster."
+    },
+    {
+      "n": "7b",
+      "page": 2,
+      "box": [
+        0.0758,
+        0.3038,
+        0.8484,
+        0.1678
+      ],
+      "kind": "open",
+      "marks": 1,
+      "answer": "Wind|Amount of exposed surface area|Humidity of the air",
+      "working": "Any one: presence of wind, the exposed surface area of the towel (spread out or folded), or the humidity of the surrounding air."
+    },
+    {
+      "n": "8",
+      "page": 2,
+      "box": [
+        0.0758,
+        0.4534,
+        0.8484,
+        0.2471
+      ],
+      "kind": "open",
+      "marks": 2,
+      "answer": "Water vapour in the air condensed on the cold glass",
+      "working": "The ice made the glass cold. Water vapour in the surrounding air touched the cooler outer surface of the glass, lost heat and condensed into water droplets."
+    },
+    {
+      "n": "9",
+      "page": 3,
+      "box": [
+        0.0758,
+        0.0422,
+        0.8484,
+        0.3269
+      ],
+      "kind": "open",
+      "marks": 3,
+      "answer": "No light, so it could not photosynthesise and make food",
+      "working": "Without light the plant could not make food by photosynthesis. Its chlorophyll was not made / broke down, so the leaves turned yellow, and it used up its stored food, so it became weaker."
+    }
+  ]
+}

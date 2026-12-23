@@ -1,0 +1,557 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Dark styles follow the system unless the student picked a theme in Settings. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @slot;
+    }
+  }
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+}
+
+/*
+ * Kaki design tokens: "a river through the neighbourhood".
+ * The rendered art carries the colour; the interface around it stays quiet.
+ * Yellow means go. Green means right. Raspberry means not yet.
+ */
+:root {
+  --page: #f1f7f4;
+  --card: #ffffff;
+  --raised: #e6efeb;
+  --ink: #12302b;
+  --ink-2: #3f5954;
+  --ink-3: #587069;
+  --hair: rgb(18 48 43 / 0.1);
+  --hair-strong: rgb(18 48 43 / 0.2);
+
+  /* Sun: the main action. */
+  --sun: #ffc629;
+  --sun-edge: #d79a00;
+  --sun-ink: #12302b;
+  --sun-soft: #fff1c4;
+
+  /* Jade: right answers, progress, links. */
+  --accent: #0b8061;
+  --accent-edge: #075f47;
+  --accent-ink: #ffffff;
+  --accent-soft: #d5f1e6;
+  --accent-text: #0a6b52;
+
+  /* Raspberry: not yet. */
+  --bad: #d02c4e;
+  --bad-edge: #9c1f3b;
+  --bad-soft: #ffe2e7;
+  --bad-text: #a92743;
+  --bad-ink: #ffffff;
+
+  --xp: #ffc629;
+  --xp-edge: #d79a00;
+  --xp-soft: #fff1c4;
+  --xp-text: #7a5600;
+  --flame: #e35a0c;
+  --flame-soft: #ffe6d5;
+  --flame-text: #a8430b;
+  --shell: #ff6f98;
+  --shell-soft: #ffe3ea;
+  --shell-text: #b02a56;
+  --sky: #226fd4;
+  --sky-ink: #ffffff;
+  --sky-edge: #1d5cb0;
+  --sky-soft: #ddebfd;
+  --sky-text: #1a559f;
+
+  --maths: #f4743b;
+  --maths-edge: #c04f1b;
+  --maths-soft: #ffe7db;
+  --maths-text: #a33f10;
+  --science: #1d9e6c;
+  --science-edge: #11734c;
+  --science-soft: #d6f3e6;
+  --science-text: #0d6a45;
+  --english: #2f7de1;
+  --english-edge: #1d5cb0;
+  --english-soft: #ddebfd;
+  --english-text: #1a559f;
+
+  --sky-day: #bfe8f4;
+  --shadow-sm: 0 1px 2px rgb(18 48 43 / 0.08);
+  --shadow-card: 0 1px 0 rgb(18 48 43 / 0.05), 0 10px 24px -16px rgb(18 48 43 / 0.28);
+  --shadow-float: 0 2px 6px rgb(18 48 43 / 0.08), 0 18px 40px -14px rgb(18 48 43 / 0.34);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  color-scheme: light;
+}
+
+/* Night. The same values twice: once for the system setting, once for the Settings choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0b1d20;
+    --card: #132a2e;
+    --raised: #1d3a3e;
+    --ink: #eaf4f0;
+    --ink-2: #b3c8c2;
+    --ink-3: #8fa8a1;
+    --hair: rgb(234 244 240 / 0.1);
+    --hair-strong: rgb(234 244 240 / 0.2);
+    --sun-soft: #3b3112;
+    --accent: #35c497;
+    --accent-edge: #1b8a67;
+    --accent-ink: #04231a;
+    --accent-soft: #123f34;
+    --accent-text: #6fe0bb;
+    --bad: #ff6d88;
+    --bad-edge: #bf3f59;
+    --bad-soft: #43202a;
+    --bad-text: #ff9db0;
+    --bad-ink: #2e0710;
+    --xp-soft: #3b3112;
+    --xp-text: #ffd769;
+    --flame-soft: #42281a;
+    --flame-text: #ffab7c;
+    --shell-soft: #422330;
+    --shell-text: #ff9db9;
+    --sky: #5b9ff2;
+    --sky-ink: #071a30;
+    --sky-edge: #2f6dbb;
+    --sky-soft: #17324f;
+    --sky-text: #9cc8ff;
+    --maths-soft: #42281a;
+    --maths-text: #ffab7c;
+    --science-soft: #123f34;
+    --science-text: #6fe0bb;
+    --english-soft: #17324f;
+    --english-text: #9cc8ff;
+    --sky-day: #10293c;
+    --shadow-sm: none;
+    --shadow-card: 0 0 0 1px rgb(234 244 240 / 0.06);
+    --shadow-float: 0 0 0 1px rgb(234 244 240 / 0.08), 0 18px 40px -10px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0b1d20;
+  --card: #132a2e;
+  --raised: #1d3a3e;
+  --ink: #eaf4f0;
+  --ink-2: #b3c8c2;
+  --ink-3: #8fa8a1;
+  --hair: rgb(234 244 240 / 0.1);
+  --hair-strong: rgb(234 244 240 / 0.2);
+  --sun-soft: #3b3112;
+  --accent: #35c497;
+  --accent-edge: #1b8a67;
+  --accent-ink: #04231a;
+  --accent-soft: #123f34;
+  --accent-text: #6fe0bb;
+  --bad: #ff6d88;
+  --bad-edge: #bf3f59;
+  --bad-soft: #43202a;
+  --bad-text: #ff9db0;
+  --bad-ink: #2e0710;
+  --xp-soft: #3b3112;
+  --xp-text: #ffd769;
+  --flame-soft: #42281a;
+  --flame-text: #ffab7c;
+  --shell-soft: #422330;
+  --shell-text: #ff9db9;
+  --sky: #5b9ff2;
+  --sky-ink: #071a30;
+  --sky-edge: #2f6dbb;
+  --sky-soft: #17324f;
+  --sky-text: #9cc8ff;
+  --maths-soft: #42281a;
+  --maths-text: #ffab7c;
+  --science-soft: #123f34;
+  --science-text: #6fe0bb;
+  --english-soft: #17324f;
+  --english-text: #9cc8ff;
+  --sky-day: #10293c;
+  --shadow-sm: none;
+  --shadow-card: 0 0 0 1px rgb(234 244 240 / 0.06);
+  --shadow-float: 0 0 0 1px rgb(234 244 240 / 0.08), 0 18px 40px -10px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hair: var(--hair);
+  --color-hair-strong: var(--hair-strong);
+  --color-sun: var(--sun);
+  --color-sun-edge: var(--sun-edge);
+  --color-sun-ink: var(--sun-ink);
+  --color-sun-soft: var(--sun-soft);
+  --color-accent: var(--accent);
+  --color-accent-edge: var(--accent-edge);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-bad: var(--bad);
+  --color-bad-edge: var(--bad-edge);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-text: var(--bad-text);
+  --color-bad-ink: var(--bad-ink);
+  --color-xp: var(--xp);
+  --color-xp-edge: var(--xp-edge);
+  --color-xp-soft: var(--xp-soft);
+  --color-xp-text: var(--xp-text);
+  --color-flame: var(--flame);
+  --color-flame-soft: var(--flame-soft);
+  --color-flame-text: var(--flame-text);
+  --color-shell: var(--shell);
+  --color-shell-soft: var(--shell-soft);
+  --color-shell-text: var(--shell-text);
+  --color-sky: var(--sky);
+  --color-sky-ink: var(--sky-ink);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-text: var(--sky-text);
+  --color-maths: var(--maths);
+  --color-science: var(--science);
+  --color-english: var(--english);
+  --color-day: var(--sky-day);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-figtree), ui-rounded, system-ui, sans-serif;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --ease-out: var(--ease);
+  --default-transition-timing-function: var(--ease);
+  --default-transition-duration: var(--dur-fast);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* In the base layer so a utility (outline-none on the composer's textarea,
+   whose form shows focus itself) can override it. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+/*
+ * Chunky buttons with a pressed edge. The default is the yellow "go" button;
+ * variants set --btn / --btn-edge / --btn-ink.
+ */
+.btn-3d {
+  --btn: var(--sun);
+  --btn-edge: var(--sun-edge);
+  --btn-ink: var(--sun-ink);
+  --btn-depth: 4px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 18px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: 0 var(--btn-depth) 0 var(--btn-edge);
+  margin-bottom: var(--btn-depth);
+  transition:
+    transform 90ms var(--ease),
+    box-shadow 90ms var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease);
+  user-select: none;
+  cursor: pointer;
+}
+.btn-3d:hover:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(1.04) saturate(1.04);
+}
+.btn-3d:active:not(:disabled):not([aria-disabled="true"]),
+.btn-3d[data-pressed="true"] {
+  transform: translateY(var(--btn-depth));
+  box-shadow: 0 0 0 var(--btn-edge);
+}
+.btn-3d:disabled,
+.btn-3d[aria-disabled="true"] {
+  --btn: var(--raised);
+  --btn-edge: var(--hair-strong);
+  --btn-ink: var(--ink-3);
+  cursor: default;
+}
+.btn-3d.is-good {
+  --btn: var(--accent);
+  --btn-edge: var(--accent-edge);
+  --btn-ink: var(--accent-ink);
+}
+.btn-3d.is-bad {
+  --btn: var(--bad);
+  --btn-edge: var(--bad-edge);
+  --btn-ink: var(--bad-ink);
+}
+.btn-3d.is-sky {
+  --btn: var(--sky);
+  --btn-edge: var(--sky-edge);
+  --btn-ink: var(--sky-ink);
+}
+.btn-3d.is-ghost {
+  --btn: var(--card);
+  --btn-edge: var(--hair-strong);
+  --btn-ink: var(--ink);
+  box-shadow:
+    inset 0 0 0 1.5px var(--hair-strong),
+    0 var(--btn-depth) 0 var(--btn-edge);
+}
+.btn-3d.is-ghost:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--hair-strong);
+}
+
+/* A selectable tile: answer options, topics, papers. */
+.card-3d {
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1.5px var(--hair-strong),
+    0 3px 0 var(--hair-strong);
+  margin-bottom: 3px;
+  transition:
+    transform 90ms var(--ease),
+    box-shadow 90ms var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+button.card-3d:active:not(:disabled),
+a.card-3d:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 1.5px var(--hair-strong);
+}
+.card-3d.is-field:focus-within,
+.card-3d.is-picked {
+  background: var(--sky-soft);
+  box-shadow:
+    inset 0 0 0 2.5px var(--sky),
+    0 3px 0 var(--sky);
+}
+.card-3d.is-right {
+  background: var(--accent-soft);
+  box-shadow:
+    inset 0 0 0 2.5px var(--accent),
+    0 3px 0 var(--accent);
+}
+.card-3d.is-wrong {
+  background: var(--bad-soft);
+  box-shadow:
+    inset 0 0 0 2.5px var(--bad),
+    0 3px 0 var(--bad);
+}
+
+.panel {
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+/* KaTeX sits at text size and never overflows narrow phones. */
+.katex {
+  font-size: 1.06em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  margin: 12px 0;
+}
+
+.prose-tutor > * + * {
+  margin-top: 10px;
+}
+.prose-tutor ol,
+.prose-tutor ul {
+  padding-left: 22px;
+}
+.prose-tutor ol {
+  list-style: decimal;
+}
+.prose-tutor ul {
+  list-style: disc;
+}
+.prose-tutor li + li {
+  margin-top: 4px;
+}
+.prose-tutor strong {
+  font-weight: 700;
+}
+.prose-tutor code {
+  font-size: 0.92em;
+  background: var(--raised);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* Streaming: a steady caret at the end of the last block; fresh maths fades in. */
+.is-streaming .prose-tutor > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin-left: 3px;
+  transform: translateY(3px);
+  border-radius: 2px;
+  background: var(--accent);
+}
+.is-streaming .katex {
+  animation: math-in var(--dur-base) var(--ease) both;
+}
+@keyframes math-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Still pictures of Kaki breathe a little; in the water he bobs. */
+@keyframes kaki-breathe {
+  50% {
+    transform: scale(1.012, 0.988);
+  }
+}
+@keyframes kaki-bob {
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+.kaki-breathe {
+  transform-origin: 50% 92%;
+  animation: kaki-breathe 3.4s ease-in-out infinite;
+}
+.kaki-bob {
+  animation: kaki-bob 3s ease-in-out infinite;
+}
+
+/* The landing train runs once every so often, not constantly. */
+@keyframes train-pass {
+  0% {
+    transform: translateX(-72%);
+  }
+  34%,
+  100% {
+    transform: translateX(78%);
+  }
+}
+.train-pass {
+  animation: train-pass 26s linear 1.2s infinite both;
+}
+
+/* View transitions: pages crossfade with a short rise; navigation stays put. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page) {
+  animation: var(--dur-base) var(--ease) both vt-fade reverse;
+}
+::view-transition-new(.page) {
+  animation:
+    var(--dur-slow) var(--ease) 60ms both vt-fade,
+    var(--dur-slow) var(--ease) both vt-rise;
+}
+::view-transition-group(app-nav),
+::view-transition-group(app-tabs) {
+  animation: none;
+  z-index: 50;
+}
+::view-transition-old(app-nav),
+::view-transition-old(app-tabs) {
+  display: none;
+}
+::view-transition-new(app-nav),
+::view-transition-new(app-tabs) {
+  animation: none;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .kaki-breathe,
+  .kaki-bob,
+  .train-pass {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The parent report prints as a clean single page. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --page: #ffffff;
+    --card: #ffffff;
+    --ink: #12302b;
+    --ink-2: #3f5954;
+    --ink-3: #587069;
+    --raised: #e6efeb;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .panel {
+    box-shadow: none;
+    border: 1px solid #cfdcd7;
+    break-inside: avoid;
+  }
+}
