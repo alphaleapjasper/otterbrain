@@ -14,6 +14,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod/v4";
 import { tidyBoxes } from "../lib/papers/boxes.ts";
+import { isPartOf } from "../lib/papers/numbering.ts";
 
 const { values: opt, positionals } = parseArgs({
   allowPositionals: true,
@@ -277,7 +278,7 @@ const stemAll = pages.flatMap((p) => p.questions);
 // A bare stem ("13") whose parts ("13a", "13b") are listed too would be counted twice.
 for (const p of pages) {
   p.questions = p.questions.filter((q) => {
-    const hasParts = stemAll.some((o) => o !== q && o.n.startsWith(q.n) && /^[a-z]/.test(o.n.slice(q.n.length)));
+    const hasParts = stemAll.some((o) => isPartOf(o.n, q.n));
     if (hasParts) review.push(`Q${q.n}: dropped the stem, its parts are listed`);
     return !hasParts;
   });
